@@ -433,3 +433,5 @@ body {
 .service-card__image img {
   object-position: center 80%;
 }
+
+.consent-check input { accent-color: var(--accent); }
