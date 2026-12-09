@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>비앤씨 해운항공 · 디자인 미리보기</title>
-  <link rel="stylesheet" href="a/assets/fonts/pretendard.css">
+  <link rel="stylesheet" href="c/assets/fonts/pretendard.css">
   <style>
     :root {
       --bg: #0b1220;
@@ -254,7 +254,6 @@
       <span>디자인</span>
       <div class="seg" data-key="design" role="group" aria-label="디자인">
         <button type="button" data-value="original">원본</button>
-        <button type="button" data-value="a">A · 다듬기</button>
         <button type="button" data-value="b">B · 새 디자인</button>
         <button type="button" data-value="c">C · 대기업형</button>
       </div>
@@ -309,13 +308,12 @@
   <script>
     const notes = {
       original: '<b>원본</b> · 현재 사이트를 그대로 복사한 사본 (하위 페이지 상단 사진이 안 나오는 원본 버그 포함)',
-      a: '<b>A · 다듬기</b> · 원본 디자인 유지 + 애니메이션·호버 효과·키워드 띠·폰트 적용·버그 수정',
       b: '<b>B · 새 디자인</b> · 어두운 남색 히어로 + 컨테이너 주황 포인트, 카드·지표·패널 재디자인',
       c: '<b>C · 대기업형</b> · 코드 전면 재작성. 전체 화면 대형 사진, 스크롤하면 바뀌는 투명 헤더, 서비스 탭, 노선 지도 애니메이션, 숫자 카운트'
     };
     const params = new URLSearchParams(location.search);
     const state = {
-      design: params.get('design') || 'c',
+      design: notes[params.get('design')] ? params.get('design') : 'c',
       page: params.get('page') || 'index.html',
       view: params.get('view') || 'both'
     };
